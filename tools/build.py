@@ -13,7 +13,7 @@ ROOT = os.path.join(HERE, '..')
 PAGES = os.path.join(HERE, 'pages')
 OPTIONS = '--options' in sys.argv            # build the saved options preview into design/preview instead of the site
 OUT = os.path.join(ROOT, 'design', 'preview') if OPTIONS else os.path.join(ROOT, 'public')
-V = '31'  # bump when site.css or site.js changes
+V = '32'  # bump when site.css or site.js changes
 ORIGIN = 'https://alraintelligence.com'
 
 # The site's color scheme. To switch: change SCHEME to green, indigo or live, then run this file. See design/README.md.
@@ -45,9 +45,8 @@ NAV = [('/services', 'Services'), ('/who-it-is-for', 'Who it is for'), ('/how-it
 
 LD = ('{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://alraintelligence.com/#org",'
       '"name":"Alra Intelligence","legalName":"Alra Intelligence LLC","url":"https://alraintelligence.com/",'
-      '"email":"ahmad@alraintelligence.com","description":"Alra Intelligence assesses, builds, hosts and runs the systems a firm or company runs on, '
-      'and is the company behind EchoFit.","address":{"@type":"PostalAddress","streetAddress":"30 N Gould St, Ste N",'
-      '"addressLocality":"Sheridan","addressRegion":"WY","postalCode":"82801","addressCountry":"US"},"areaServed":"US",'
+      '"description":"Alra Intelligence assesses, builds, hosts and runs the systems a firm or company runs on, '
+      'and is the company behind EchoFit.","areaServed":"US",'
       '"knowsAbout":["Operations dashboards","Data validation and reconciliation","Client intake and onboarding",'
       '"Document automation","Systems integration","Custom software","Applied AI with human review"]},'
       '{"@type":"WebSite","@id":"https://alraintelligence.com/#site","url":"https://alraintelligence.com/",'
@@ -164,7 +163,7 @@ FOOT = '''</main>
 <footer class="site-foot deep">
   <div class="wrap">
     <div class="foot-cols">
-      <p class="entity"><strong>Alra Intelligence LLC</strong>, a Wyoming limited liability company<br>Registered office: 30 N Gould St, Ste N, Sheridan, WY 82801, USA</p>
+      <p class="entity"><strong>Alra Intelligence LLC</strong>, a Wyoming limited liability company</p>
       <nav aria-label="Site">
         <ul>
           <li><a href="/services">Services</a></li>
@@ -180,7 +179,6 @@ FOOT = '''</main>
         <ul>
           <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/terms">Terms of use</a></li>
-          <li><a href="mailto:ahmad@alraintelligence.com">ahmad@alraintelligence.com</a></li>
         </ul>
       </nav>
     </div>
