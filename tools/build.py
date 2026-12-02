@@ -13,7 +13,7 @@ ROOT = os.path.join(HERE, '..')
 PAGES = os.path.join(HERE, 'pages')
 OPTIONS = '--options' in sys.argv            # build the saved options preview into design/preview instead of the site
 OUT = os.path.join(ROOT, 'design', 'preview') if OPTIONS else os.path.join(ROOT, 'public')
-V = '25'  # bump when site.css or site.js changes
+V = '29'  # bump when site.css or site.js changes
 ORIGIN = 'https://alraintelligence.com'
 
 # The site's color scheme. To switch: change SCHEME to green, indigo or live, then run this file. See design/README.md.
@@ -25,6 +25,7 @@ APPROVED = set()
 sys.path.insert(0, HERE)
 import themes        # every color scheme's values
 import library       # the Library index and article pages
+import screens       # the example screens on Who it is for
 if OPTIONS:              # the comparison pages exist only on the owner's machine (see .gitignore)
     import draft_logos, draft_themes
 
@@ -194,6 +195,11 @@ def settle(body):
     return body
 
 
+def example_screens(body):
+    """Replace <!--screen:KEY--> with that kind of firm's example screen (tools/screens.py)."""
+    return re.sub(r'<!--screen:([a-z]+)-->', lambda m: screens.figure(m.group(1)), body)
+
+
 def copy_tree(src, dst):
     for base, _, files in os.walk(src):
         rel = os.path.relpath(base, src)
@@ -240,7 +246,7 @@ def build():
             continue                                                   # comparison pages are never published
         form = meta.get('form') == 'yes'
         extra = meta.get('script')
-        page = head(slug, meta['title'], meta['description'], form, extra) + header(slug) + settle(body).rstrip() + '\n' + FOOT
+        page = head(slug, meta['title'], meta['description'], form, extra) + header(slug) + settle(example_screens(body)).rstrip() + '\n' + FOOT
         if form:
             page += f'\n<script src="/assets/site.js?v={V}" defer></script>\n'
         if extra:
