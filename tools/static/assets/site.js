@@ -2,7 +2,6 @@
 // with it, the form sends the message and says on screen exactly what happened.
 (function () {
   'use strict';
-  var EMAIL = 'ahmad@alraintelligence.com';
   var ENDPOINT = 'https://alra-api.vercel.app/api/request';
   // The mail service accepts the form only from the real site, so a copy opened anywhere else says so and sends nothing.
   var ON_SITE = /(^|\.)alraintelligence\.com$/.test(window.location.hostname);
@@ -18,7 +17,8 @@
   var resultText = document.getElementById('result-text');
   var briefWrap = document.getElementById('brief-wrap');
   var briefEl = document.getElementById('brief');
-  var mailBtn = document.getElementById('brief-mail');
+  var retryBtn = document.getElementById('brief-retry');
+  var sendLabel = sendBtn.textContent;
   var copyBtn = document.getElementById('brief-copy');
 
   function val(name) { return (form.elements[name].value || '').trim(); }
@@ -82,16 +82,21 @@
         '. Alra replies by email, usually within one business day.', false);
     }).catch(function (err) {
       if (timer) window.clearTimeout(timer);
-      var text = brief();
-      briefEl.value = text;
-      mailBtn.setAttribute('href', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(text));
+      briefEl.value = brief();
       show('Not sent yet.',
         (err && err.refused
           ? 'Alra’s mail service returned an error, so your message may not have arrived. '
           : 'The form could not reach Alra’s mail service, so nothing has been sent. ') +
-        'Your message is below: send it from your own email to ' + EMAIL + '.', true);
+        'Your message is kept below. Try again in a minute.', true);
     });
+  });
+
+  retryBtn.addEventListener('click', function () {
+    result.hidden = true;
+    form.hidden = false;
+    sendBtn.disabled = false;
+    sendBtn.textContent = sendLabel;
+    sendBtn.focus();
   });
 
   copyBtn.addEventListener('click', function () {
