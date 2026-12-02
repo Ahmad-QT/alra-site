@@ -23,7 +23,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-serif-4-display-600.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=29">
+<link rel="stylesheet" href="/assets/site.css?v=30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://alraintelligence.com/about#page","url":"https://alraintelligence.com/about","name":"About","description":"Alra Intelligence assesses, builds, hosts and runs internal systems in which every number traces to its source. The firm, selected work and working standards.","isPartOf":{"@id":"https://alraintelligence.com/#site"},"publisher":{"@type":"Organization","@id":"https://alraintelligence.com/#org","name":"Alra Intelligence","url":"https://alraintelligence.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alra Intelligence","item":"https://alraintelligence.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://alraintelligence.com/about"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -90,34 +91,40 @@
  <div class="group"><h3>Six in depth</h3>
  <ul class="feat">
  <li>
- <h4>A financial analysis and reporting platform<small class="state">Finance and reporting</small></h4>
+ <h4>A financial analysis and reporting platform<small class="state">Finance and reporting · In use</small></h4>
+ <p class="job"><b>What it does.</b> Takes an engagement’s source documents in and produces the finished, typeset report, with a record of where each number came from.</p>
  <ul class="facts"><li><b>25+</b><span>calculation engines</span></li><li><b>11,000+</b><span>automated tests</span></li><li><b>270+</b><span>property-based tests</span></li><li><b>91</b><span>end-to-end test files</span></li></ul>
- <p>Runs at a related financial advisory practice, which owns it. Document extraction feeds the engines, and each report is assembled and typeset from the engagement’s data, and a provenance record shows where its numbers come from. Unit tests run on every change, and end-to-end tests run before a change is merged and every night.</p>
+ <p>Runs at a related financial advisory practice. Document extraction feeds the calculation engines, and the report is assembled from the engagement’s data. Unit tests run on every change, and end-to-end tests run before a change is merged and every night.</p>
 </li>
  <li>
- <h4>EchoFit, a training and coaching app<small class="state">Consumer product</small></h4>
+ <h4>EchoFit, a training and coaching app<small class="state">Consumer product · Live</small></h4>
+ <p class="job"><b>What it does.</b> Gives a member a plan matched to the goal and a coach that answers from the member’s own training record. A human coach sees every client in one portal.</p>
  <ul class="facts"><li><b>15,000+</b><span>automated tests</span></li><li><b>231</b><span>browser test files</span></li><li><b>247</b><span>row-level security rules</span></li><li><b>213</b><span>database migrations</span></li></ul>
- <p><a href="/echofit">Alra’s own product</a>, live on the web: a member app, a coach portal and an admin console, in English and Arabic, with subscription billing. Every change passes its automated tests before it merges, and a monitor checks the live site every six hours. Its iPhone and Apple Watch apps are in testing ahead of their App Store release.</p>
+ <p><a href="/echofit">EchoFit</a> is live on the web: a member app, a coach portal and an admin console, in English and Arabic, with subscription billing. Every change passes its automated tests before it merges, and a monitor checks the live site every six hours. Its iPhone and Apple Watch apps are in testing ahead of their App Store release.</p>
 </li>
  <li>
  <h4>An algorithmic trading platform<small class="state">Markets and risk</small></h4>
+ <p class="job"><b>What it does.</b> Runs trading strategies inside hard loss limits, and keeps a record of every decision that can be verified afterward.</p>
  <ul class="facts"><li><b>800+</b><span>automated tests</span></li><li><b>9</b><span>strategy modules</span></li><li><b>14</b><span>dashboard pages</span></li><li><b>40,000+</b><span>lines of Python</span></li></ul>
  <p>Strategy runners trade a broker’s simulated account on streaming prices. Each order is recorded before it is sent. A risk manager enforces a loss limit for each book and for the account, a drawdown breaker and a kill switch, and every decision is written to a hash-chained audit log that can be verified.</p>
 </li>
  <li>
  <h4>A chief-of-staff assistant<small class="state">AI assistant</small></h4>
+ <p class="job"><b>What it does.</b> Keeps one person’s tasks, goals and decisions in one place, answers questions about them by chat or voice, and writes a daily brief.</p>
  <ul class="facts"><li><b>1,500+</b><span>automated tests</span></li><li><b>41</b><span>data models</span></li><li><b>113</b><span>evaluation cases</span></li></ul>
- <p>Chat, voice and an installable web app over tasks, goals and daily briefs. Each account’s data is kept apart, and tests check that one account cannot read another’s. Its answers are measured against a set of 113 evaluation cases, run on a copy of the database with outbound messages blocked.</p>
+ <p>An installable web app with chat and voice. Each account’s data is kept apart, and tests check that one account cannot read another’s. Its answers are measured against a set of 113 evaluation cases, run on a copy of the database with outbound messages blocked.</p>
 </li>
  <li>
  <h4>A workflow and compliance platform<small class="state">Regulated workflows</small></h4>
+ <p class="job"><b>What it does.</b> Moves regulated work through defined steps and keeps the records a privacy rule asks for: who consented to what, and every request a person makes about their data.</p>
  <ul class="facts"><li><b>650+</b><span>automated tests</span></li><li><b>26</b><span>data models</span></li><li><b>15</b><span>end-to-end test files</span></li></ul>
- <p>Built for regulated sectors: two-factor sign-in with backup codes, single sign-on over SAML 2.0 and OpenID Connect, scoped, expiring API keys stored hashed, workflows, consent records and data-subject requests.</p>
+ <p>Built for regulated sectors: two-factor sign-in with backup codes, single sign-on over SAML 2.0 and OpenID Connect, and scoped, expiring API keys stored hashed.</p>
 </li>
  <li>
  <h4>A family of four phone apps<small class="state">Mobile</small></h4>
+ <p class="job"><b>What it does.</b> Keeps four single-purpose phone apps current from one shared core, so a fix made once reaches all four.</p>
  <ul class="facts"><li><b>4</b><span>apps</span></li><li><b>1</b><span>shared core</span></li><li><b>212</b><span>automated tests</span></li></ul>
- <p>Four single-purpose apps on one shared core, so a fix made once reaches all four. An automated check verifies the whole family every week, and three of the four have signed TestFlight builds.</p>
+ <p>An automated check verifies the whole family every week, and three of the four have signed TestFlight builds.</p>
 </li>
  </ul></div>
  <div class="group"><h3>More of the range</h3>
