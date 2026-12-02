@@ -1,2 +1,18 @@
 variants/
 *.log
+
+# Kept on the owner's machine only: comparison pages, review material, and sentences awaiting approval.
+design/preview/
+design/launch-pack-dec1/
+design/changes-dec1/
+design/pending-sentences.json
+tools/review/
+tools/draft_themes.py
+tools/draft_logos.py
+tools/options.css
+tools/logos.css
+tools/pages/colors.html
+tools/pages/logos.html
+__pycache__/
+design/articles-drafts/
+tools/brand/business-card/

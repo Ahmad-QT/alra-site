@@ -12,17 +12,21 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    # GitHub-hosted on purpose: GitHub Pages can only be published by GitHub's own deployment job. See README.
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # public/ is committed. Rebuild it and stop if the committed copy is not what the sources produce.
+      - name: Build and compare
+        run: |
+          python3 tools/build.py
+          git diff --exit-code -- public
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
       - id: deployment
         uses: actions/deploy-pages@v4

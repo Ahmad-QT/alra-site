@@ -1,0 +1,67 @@
+title: Contact | Alra Intelligence
+description: Tell Alra what your firm or company does and where the work stalls. A reply by email, usually within one business day.
+form: yes
+
+<section class="page-head deep" aria-labelledby="h-page">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h1 id="h-page">Tell Alra where the work stalls.</h1>
+  </div>
+</section>
+
+<section class="band first" aria-label="Contact form">
+  <div class="wrap">
+    <div class="contact">
+      <div class="contact-copy">
+        <p class="prose">Say what your firm or company does, and where the work stalls or what you want built. To see one of the systems on the About page, name it. Alra reads every message and replies by email, usually within one business day.</p>
+        <p class="prose">The first call is 30 minutes. On it, Alra asks how the work runs today and says whether the problem fits an assessment. If it does, the fee and the dates reach you in writing after the call. Nothing is owed for the first call, and nothing for any step until you sign its letter.</p>
+        <p class="note">For the call, bring one example of work that stalled, such as a late close or a reconciliation that will not agree. You do not need to put a figure on it.</p>
+        <p>Or write directly:<br><a class="addr tap" href="mailto:ahmad@alraintelligence.com">ahmad@alraintelligence.com</a></p>
+        <p class="note">Please do not send client data, passwords or account numbers through this form or by email. Nothing of that kind is needed for a first conversation.</p>
+      </div>
+
+      <div>
+        <p class="note" id="form-off">This form needs scripts, which are off or did not load. Write to <a class="addr" href="mailto:ahmad@alraintelligence.com">ahmad@alraintelligence.com</a> instead.</p>
+        <form id="contact-form" novalidate hidden>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Leave this field empty</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="field">
+            <label for="f-company">Firm or company</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="f-goal">Where does the work stall, or what do you want built?</label>
+            <p class="note" id="goal-help">Two sentences are enough.</p>
+            <textarea id="f-goal" name="goal" aria-describedby="goal-help" required></textarea>
+          </div>
+          <p class="form-error" id="form-error" role="alert" tabindex="-1" hidden>Please add your name, a valid email, your firm or company and a sentence about what you need.</p>
+          <button class="btn" id="send" type="submit">Send message</button>
+          <p class="note">The form sends what you type and your time zone to Alra, and nothing else. A short confirmation goes to you. The <a href="/privacy">privacy policy</a> has the detail.</p>
+        </form>
+
+        <div class="result" id="form-result" tabindex="-1" hidden>
+          <h2 class="h3" id="result-title"></h2>
+          <p id="result-text"></p>
+          <div id="brief-wrap" hidden>
+            <label for="brief">Your message</label>
+            <textarea id="brief" readonly></textarea>
+            <div class="actions">
+              <a class="btn" id="brief-mail" href="mailto:ahmad@alraintelligence.com">Open my email</a>
+              <button class="btn ghost" id="brief-copy" type="button">Copy message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
