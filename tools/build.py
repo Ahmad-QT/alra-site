@@ -13,7 +13,7 @@ ROOT = os.path.join(HERE, '..')
 PAGES = os.path.join(HERE, 'pages')
 OPTIONS = '--options' in sys.argv            # build the saved options preview into design/preview instead of the site
 OUT = os.path.join(ROOT, 'design', 'preview') if OPTIONS else os.path.join(ROOT, 'public')
-V = '29'  # bump when site.css or site.js changes
+V = '30'  # bump when site.css or site.js changes
 ORIGIN = 'https://alraintelligence.com'
 
 # The site's color scheme. To switch: change SCHEME to green, indigo or live, then run this file. See design/README.md.
@@ -52,6 +52,38 @@ LD = ('{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":
       '"Document automation","Systems integration","Custom software","Applied AI with human review"]},'
       '{"@type":"WebSite","@id":"https://alraintelligence.com/#site","url":"https://alraintelligence.com/",'
       '"name":"Alra Intelligence","publisher":{"@id":"https://alraintelligence.com/#org"}}]}')
+
+
+ORG_REF = {"@type": "Organization", "@id": "https://alraintelligence.com/#org", "name": "Alra Intelligence", "url": "https://alraintelligence.com/"}
+PAGE_TYPE = {'about': 'AboutPage', 'contact': 'ContactPage', 'how-it-works': 'FAQPage'}
+
+
+def _text(fragment):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', fragment))).strip()
+
+
+def page_data(slug, title, desc, body):
+    """What a search engine reads about an inner page, taken from the page's own words so the two cannot disagree:
+    where the page sits, each service on Services, and each question and answer on How it works."""
+    url = ORIGIN + '/' + slug
+    name = title.split(' | ')[0]
+    page = {"@type": PAGE_TYPE.get(slug, 'WebPage'), "@id": url + '#page', "url": url, "name": name, "description": desc,
+            "isPartOf": {"@id": "https://alraintelligence.com/#site"}, "publisher": ORG_REF}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Alra Intelligence", "item": ORIGIN + '/'},
+        {"@type": "ListItem", "position": 2, "name": name, "item": url}]}
+    graph = [page, crumbs]
+    if slug == 'how-it-works':
+        page["mainEntity"] = [
+            {"@type": "Question", "name": _text(q), "acceptedAnswer": {"@type": "Answer", "text": _text(a)}}
+            for q, a in re.findall(r'<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>', body, flags=re.S)]
+    if slug == 'services':
+        for sid, h, rest in re.findall(r'<article class="svc" id="([a-z-]+)">\s*<h2>(.*?)</h2>(.*?)</article>', body, flags=re.S):
+            first = re.search(r'<p>(.*?)</p>', rest, flags=re.S)
+            graph.append({"@type": "Service", "@id": f'{url}#{sid}', "url": f'{url}#{sid}', "name": _text(h), "serviceType": _text(h),
+                          "description": _text(first.group(1)) if first else desc, "provider": ORG_REF, "areaServed": "US"})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(',', ':'))
+    return '<script type="application/ld+json">' + data.replace('</', '<\\/') + '</script>\n'
 
 
 def head(slug, title, desc, form, script_file=None):
@@ -246,7 +278,11 @@ def build():
             continue                                                   # comparison pages are never published
         form = meta.get('form') == 'yes'
         extra = meta.get('script')
-        page = head(slug, meta['title'], meta['description'], form, extra) + header(slug) + settle(example_screens(body)).rstrip() + '\n' + FOOT
+        settled = settle(example_screens(body)).rstrip()
+        top = head(slug, meta['title'], meta['description'], form, extra)
+        if not draft and slug not in ('index', '404'):
+            top = top.replace('</head>\n', page_data(slug, meta['title'], meta['description'], settled) + '</head>\n', 1)
+        page = top + header(slug) + settled + '\n' + FOOT
         if form:
             page += f'\n<script src="/assets/site.js?v={V}" defer></script>\n'
         if extra:
