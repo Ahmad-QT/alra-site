@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-serif-4-display-600.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=25">
+<link rel="stylesheet" href="/assets/site.css?v=29">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,24 +67,34 @@
 
 <section class="band first" aria-label="How the pieces connect">
  <div class="wrap">
- <figure class="flow">
+ <figure class="flow wide">
  <div class="flow-row">
  <div class="flow-col">
  <p class="flow-h">What you already run</p>
- <ul><li>Accounting or practice software</li><li>Ledger and bank feeds</li><li>Documents</li><li>CRM and email</li><li>Spreadsheets</li></ul>
+ <ul><li>Accounting, ERP or practice software</li><li>Ledgers and bank feeds</li><li>CRM and email</li><li>Documents and spreadsheets</li><li>Custodian, processor or broker files</li></ul>
  </div>
  <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
  <div class="flow-col core">
- <p class="flow-h">What Alra builds</p>
- <ul><li>Connections you control</li><li>Checks that say why</li><li>Steps a person approves</li></ul>
+ <p class="flow-h">What Alra builds, hosts and runs</p>
+ <ul class="flow-grid">
+ <li><a href="#dashboards">Dashboards and operating views</a></li>
+ <li><a href="#checks">Data checks and reconciliation</a></li>
+ <li><a href="#intake">Intake and onboarding</a></li>
+ <li><a href="#integrations">Integrations and automation</a></li>
+ <li><a href="#documents">Documents and reports</a></li>
+ <li><a href="#custom">Custom tools, portals and apps</a></li>
+ <li><a href="#h-layers">AI steps a person approves</a></li>
+ <li><a href="#hosting">Hosting and infrastructure</a></li>
+ </ul>
+ <p class="flow-foot"><strong>Every layer, one firm.</strong> Front end, back end, data, integrations, security, testing and the server it all runs on.</p>
  </div>
  <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
  <div class="flow-col">
  <p class="flow-h">What your team gets</p>
- <ul><li>One screen each morning</li><li>What does not match, with its source</li><li>Documents ready to sign</li><li>A monthly report of what was caught</li></ul>
+ <ul><li>One screen each morning</li><li>What does not match, with its source</li><li>Documents ready to sign</li><li>A portal for your clients</li><li>A monthly report of what was caught</li></ul>
  </div>
  </div>
- <figcaption>Data is typed once. Your own software stays the record.</figcaption>
+ <figcaption>Data is typed once. Your own software stays the record. Consulting and advice is also offered on its own.</figcaption>
  </figure>
  </div>
 </section>
@@ -102,7 +112,7 @@
  <article class="svc" id="checks">
  <h2>Data checks and reconciliation</h2>
  <div class="svc-body">
- <p>Rules that check the numbers before anyone relies on them: bank to books, documents to records, positions to statements, this period to last. They also catch duplicates and gaps. Each check is built to say why it raised a flag and to point to the source. Most checks are plain rules. Where reading a document needs an AI step, the rule on the <a href="/your-data">Your data</a> page applies.</p>
+ <p>Rules that check the numbers before anyone relies on them: bank to books, documents to records, positions to statements, this period to last. They also catch duplicates and gaps. Each check is built to say why it raised a flag and to point to the source. Most checks are plain rules. Where reading a document needs an AI step, no AI service sees your data unless you agree in writing, as the <a href="/your-data">Your data</a> page sets out.</p>
  <p class="ex"><span class="ex-tag">Example</span><span class="flagged">Flag.</span> Vendor payments cleared at the bank are $2,915 above the ledger. Why: one invoice was paid twice. Source: bank statement, April 9. Next step: ask the vendor for a refund or credit.</p>
  </div>
  </article>
@@ -123,7 +133,7 @@
  <article class="svc" id="documents">
  <h2>Documents and reports</h2>
  <div class="svc-body">
- <p>Letters, client packs, and management, investor and board reports assembled from your own data and templates, ready for a person to review and sign.</p>
+ <p>Letters, client packets, and management, investor and board reports assembled from your own data and templates, ready for a person to review and sign.</p>
  <p class="ex"><span class="ex-tag">Example</span><span class="k">Quarterly investor report.</span> Assembled from the tied figures, each number linked to its company’s trial balance. Waiting for sign-off.</p>
  </div>
  </article>
@@ -146,7 +156,7 @@
  <article class="svc" id="advice">
  <h2>Consulting and advice, on its own</h2>
  <div class="svc-body">
- <p>Before you buy software, Alra gives you an independent read, including whether one tool should replace the four you have. Alra takes no payment from any software company, whichever tool you choose. Alra also gives you a plain account of what a vendor’s documents say its AI feature does with your data. It drafts working rules for how your staff uses AI tools, for your own counsel or compliance lead to review and adopt. They are not legal advice.</p>
+ <p>Before you buy software, Alra gives you an independent read, including whether one tool should replace the four you have. Alra takes no payment from any software company, whichever tool you choose. Alra also gives you a plain account of what a vendor’s documents say its AI feature does with your data. Alra drafts working rules for how your staff uses AI tools, for your own counsel or compliance lead to review and adopt. They are not legal advice.</p>
  <p>Or Alra acts as your part-time technology and AI lead: a standing day a week with your team, at a fixed monthly fee quoted before you sign. It covers what to build, what to buy, what to fix, and what each choice costs and is worth. The advice comes from the firm that would have to build what it recommends.</p>
  </div>
  </article>
@@ -161,6 +171,21 @@
  <h2 id="h-layers">Every layer of the system, one accountable firm.</h2>
  <p class="lede">The services above are what your team sees. Underneath, Alra designs, builds, secures and runs the full stack, from the screen to the server, so nothing falls between two vendors.</p>
  </div>
+ <div class="stack-wrap">
+ <figure class="stack">
+ <div class="stack-fig" role="img" aria-label="Diagram of the full stack. Consulting and advice sits on top. Beneath it, from the screen to the server: front end, back end and AI steps, integrations, data and databases, and infrastructure. Security and access, and testing and documentation, run through every layer.">
+ <span class="st st-top">Consulting and advice</span>
+ <span class="st st-rail st-sec"><i>Security and access</i></span>
+ <span class="st st-fe">Front end</span>
+ <span class="st st-be">Back end</span>
+ <span class="st st-ai">AI steps</span>
+ <span class="st st-int">Integrations</span>
+ <span class="st st-db">Data and databases</span>
+ <span class="st st-inf">Infrastructure</span>
+ <span class="st st-rail st-test"><i>Testing and documentation</i></span>
+ </div>
+ <figcaption>From the screen to the server. Security and testing run through every layer.</figcaption>
+ </figure>
  <ul class="sectors built">
  <li><b>Consulting and advice</b><span>What to build, what to buy and what to fix, with the cost and the worth of each choice stated before any work starts.</span></li>
  <li><b>Front end</b><span>The screens people use: dashboards, internal tools, client portals, and web and iPhone apps.</span></li>
@@ -172,6 +197,7 @@
  <li><b>Infrastructure</b><span>A cloud account in your name or a server on your premises, specified, set up, monitored by automated alerts and kept up to date, with response hours stated in the engagement letter.</span></li>
  <li><b>Testing and documentation</b><span>Automated tests on every change, version history, and a written operating guide your team or IT provider can run from.</span></li>
  </ul>
+ </div>
  </div>
 </section>
 
