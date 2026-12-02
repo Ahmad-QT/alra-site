@@ -145,6 +145,13 @@ SCREENS = {
 }
 
 
+def inner(key):
+    """The screen alone, for the home page's rotating examples: the same screen "Who it is for" shows, from one source."""
+    label, parts = SCREENS[key]
+    return ('<div class="sx" role="img" aria-label="Example screen for %s. Example figures, not client data.">\n            %s\n          </div>'
+            % (label, '\n            '.join(parts)))
+
+
 def figure(key):
     label, parts = SCREENS[key]
     body = '\n            '.join(parts)
