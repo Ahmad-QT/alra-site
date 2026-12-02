@@ -229,6 +229,7 @@ def settle(body):
 
 def example_screens(body):
     """Replace <!--screen:KEY--> with that kind of firm's example screen (tools/screens.py)."""
+    body = re.sub(r'<!--sx:([a-z]+)-->', lambda m: screens.inner(m.group(1)), body)   # the home page's rotating examples
     return re.sub(r'<!--screen:([a-z]+)-->', lambda m: screens.figure(m.group(1)), body)
 
 

@@ -86,106 +86,130 @@
  </ul>
  <div class="ex-track" tabindex="0" role="region" aria-label="Example screens">
  <div class="ex-slide" id="ex-finance" role="group" aria-roledescription="slide" aria-label="Finance team">
- <div class="card lead">
- <div class="card-title"><span>March close</span><span>Day 4 of 6</span></div>
- <div class="stage"><span>Done</span><span class="track"><span class="fill w-55"></span></span><span class="n">31</span></div>
- <div class="stage"><span>In progress</span><span class="track"><span class="fill w-25"></span></span><span class="n">14</span></div>
- <div class="stage"><span>Waiting on others</span><span class="track"><span class="fill w-10"></span></span><span class="n">5</span></div>
- <div class="stage"><span>Overdue</span><span class="track"><span class="fill w-5"></span></span><span class="n">2</span></div>
- </div>
- <div class="card">
- <span><span class="flagged">Flag.</span> Operating account: the bank balance is $1,240 below the general ledger.</span>
- <span class="src">Why: the bank cleared two payments to one vendor on March 3, and the ledger has one. Source: bank statement, March 3.</span>
+ <div class="sx" role="img" aria-label="Example screen for a finance team: the month-end close, with each reconciliation, its difference and its sign-offs. Example figures, not client data.">
+ <div class="sx-bar"><span>March close</span><span>Day 4 of 6</span></div>
+ <div class="sx-tabs"><b>Close board</b><span>Reconciliations</span><span>Flux review</span><span>Reports</span></div>
+ <div class="sx-kpis"><div><b>31 of 52</b><span>tasks done</span></div><div><b>5</b><span>waiting on others</span></div><div class="w"><b>2</b><span>overdue</span></div></div>
+ <div class="sx-sec"><p class="sx-cap">Reconciliations</p>
+ <div class="sx-rows g-recon">
+ <div class="sx-h"><span>Account</span><span>Difference</span><span>Prepared</span><span>Reviewed</span></div>
+ <div><span>Operating bank</span><span><b class="warn">$1,240</b></span><span>JM Apr 4</span><span><i class="chip w">Open</i></span></div>
+ <div><span>Payroll clearing</span><span>$0</span><span>JM Apr 3</span><span><i class="chip ok">AK Apr 4</i></span></div>
+ <div><span>Accounts payable</span><span>$0</span><span>RS Apr 3</span><span><i class="chip ok">AK Apr 4</i></span></div>
+ <div><span>Intercompany</span><span>$0</span><span>RS Apr 4</span><span><i class="chip">In review</i></span></div>
+ </div></div>
+ <div class="sx-flag"><span><b class="flagged">Flag.</b> Operating account: the bank balance is $1,240 below the general ledger.</span><span class="src">Why: the bank cleared two payments to one vendor on March 3, and the ledger has one. Source: bank statement, March 3.</span></div>
  </div>
  </div>
  <div class="ex-slide" id="ex-pe" role="group" aria-roledescription="slide" aria-label="Private equity fund">
- <div class="card lead">
- <div class="card-title"><span>Q3 reporting packages</span><span>Day 12 of 30</span></div>
- <div class="stage"><span>Tied to the books</span><span class="track"><span class="fill w-60"></span></span><span class="n">7</span></div>
- <div class="stage"><span>Questions open</span><span class="track"><span class="fill w-15"></span></span><span class="n">2</span></div>
- <div class="stage"><span>Received, not checked</span><span class="track"><span class="fill w-15"></span></span><span class="n">2</span></div>
- <div class="stage"><span>Late</span><span class="track"><span class="fill w-10"></span></span><span class="n">1</span></div>
- </div>
- <div class="card">
- <span><span class="flagged">Flag.</span> Company 7’s Q3 revenue is $184,000 above its trial balance.</span>
- <span class="src">Why: September is counted twice. Source: ledger export, row 316.</span>
+ <div class="sx" role="img" aria-label="Example screen for a private equity fund: quarterly reporting packages from twelve portfolio companies, each tied to its books. Example figures, not client data.">
+ <div class="sx-bar"><span>Q3 reporting packages</span><span>Day 12 of 30</span></div>
+ <div class="sx-tabs"><b>Packages</b><span>Tie-out</span><span>Investor reports</span><span>Capital calls</span></div>
+ <div class="sx-sec"><p class="sx-cap">Twelve portfolio companies</p><div class="cogrid"><span class="co-tied">1</span><span class="co-tied">2</span><span class="co-q">3</span><span class="co-tied">4</span><span class="co-rec">5</span><span class="co-tied">6</span><span class="co-q">7</span><span class="co-tied">8</span><span class="co-late">9</span><span class="co-tied">10</span><span class="co-rec">11</span><span class="co-tied">12</span></div><p class="legend"><span><i class="co-tied"></i>Tied to the books, 7</span><span><i class="co-q"></i>Questions open, 2</span><span><i class="co-rec"></i>Received, not checked, 2</span><span><i class="co-late"></i>Late, 1</span></p></div>
+ <div class="sx-sec"><p class="sx-cap">Tie-out, company 7</p>
+ <div class="sx-rows g-tie">
+ <div class="sx-h"><span>Line</span><span>Package</span><span>Trial balance</span><span></span></div>
+ <div><span>Revenue, Q3</span><span>$736,000</span><span>$552,000</span><span><i class="chip w">$184,000</i></span></div>
+ <div><span>EBITDA, Q3</span><span>$118,300</span><span>$118,300</span><span><i class="chip ok">Tied</i></span></div>
+ <div><span>Debt</span><span>$1,250,000</span><span>$1,250,000</span><span><i class="chip ok">Tied</i></span></div>
+ </div></div>
+ <div class="sx-flag"><span><b class="flagged">Flag.</b> Company 7’s Q3 revenue is $184,000 above its trial balance.</span><span class="src">Why: September is counted twice. Source: ledger export, row 316.</span></div>
  </div>
  </div>
  <div class="ex-slide" id="ex-quant" role="group" aria-roledescription="slide" aria-label="Quantitative firm">
- <div class="card lead">
- <div class="card-title"><span>Strategies</span><span>Today</span></div>
- <div class="stage"><span>Trading</span><span class="track"><span class="fill w-60"></span></span><span class="n">6</span></div>
- <div class="stage"><span>Halted at risk limit</span><span class="track"><span class="fill w-10"></span></span><span class="n">1</span></div>
- <div class="stage"><span>Paper trading</span><span class="track"><span class="fill w-30"></span></span><span class="n">3</span></div>
- </div>
- <div class="card">
- <span><span class="flagged">Break.</span> Strategy 2 shows 200 shares more than the broker.</span>
- <span class="src">Why: one 200-share fill is recorded twice. Source: execution log entry 1198, and the broker’s fill report, line 41.</span>
+ <div class="sx" role="img" aria-label="Example screen for a quantitative firm: each strategy against its daily loss limit, the kill switch, and positions checked against the broker. Example figures, not client data.">
+ <div class="sx-bar"><span>Strategies</span><span>Today</span></div>
+ <div class="sx-tabs"><b>Risk</b><span>Positions</span><span>Data checks</span><span>Audit log</span></div>
+ <div class="sx-kpis"><div><b>6</b><span>trading</span></div><div class="w"><b>1</b><span>halted at risk limit</span></div><div><b>3</b><span>paper trading</span></div></div>
+ <div class="sx-sec"><p class="sx-cap">Daily loss limits</p>
+ <div class="sx-rows g-risk">
+ <div class="sx-h"><span>Strategy</span><span>Loss limit used</span><span></span><span>State</span></div>
+ <div><span>Strategy 1</span><span><b class="mini"><i class="p-48"></i></b></span><span>48%</span><span><i class="chip ok">Trading</i></span></div>
+ <div><span>Strategy 2</span><span><b class="mini"><i class="p-62"></i></b></span><span>62%</span><span><i class="chip ok">Trading</i></span></div>
+ <div><span>Strategy 4</span><span><b class="mini w"><i class="p-100"></i></b></span><span>100%</span><span><i class="chip w">Halted</i></span></div>
+ <div><span>Strategy 7</span><span><b class="mini"><i class="p-15"></i></b></span><span>15%</span><span><i class="chip">Paper</i></span></div>
+ </div></div>
+ <div class="sx-line"><span>Kill switch</span><i class="chip ok">Armed</i><span>Start-of-day positions against the broker, 06:30</span><i class="chip w">1 break</i></div>
+ <div class="sx-flag"><span><b class="flagged">Break.</b> Strategy 2 shows 200 shares more than the broker.</span><span class="src">Why: one 200-share fill is recorded twice. Source: execution log entry 1198, and the broker’s fill report, line 41.</span></div>
  </div>
  </div>
  <div class="ex-slide" id="ex-fintech" role="group" aria-roledescription="slide" aria-label="Fintech company">
- <div class="card lead">
- <div class="card-title"><span>Ledger reconciliation</span><span>Today</span></div>
- <div class="stage"><span>Auto-matched</span><span class="track"><span class="fill w-95"></span></span><span class="n">12,406</span></div>
- <div class="stage"><span>Matched by rule</span><span class="track"><span class="fill w-5"></span></span><span class="n">38</span></div>
- <div class="stage"><span>Open exceptions</span><span class="track"><span class="fill w-5"></span></span><span class="n">4</span></div>
- </div>
- <div class="card">
- <span><span class="flagged">Flag.</span> Payout 0412: the ledger is $310 below the processor’s settlement report.</span>
- <span class="src">Why: one refund is posted twice in the ledger. Source: settlement file, line 88. Oldest open exception: 2 days.</span>
+ <div class="sx" role="img" aria-label="Example screen for a fintech company: the ledger reconciled to the processor’s settlement, payout by payout. Example figures, not client data.">
+ <div class="sx-bar"><span>Ledger reconciliation</span><span>Today</span></div>
+ <div class="sx-tabs"><b>Reconciliation</b><span>Settlement</span><span>Exceptions</span><span>Audit trail</span></div>
+ <div class="sx-kpis"><div><b>12,406</b><span>auto-matched</span></div><div><b>38</b><span>matched by rule</span></div><div class="w"><b>4</b><span>open exceptions</span></div></div>
+ <div class="sx-sec"><p class="sx-cap">Settlement</p>
+ <div class="sx-rows g-settle">
+ <div class="sx-h"><span>Payout</span><span>Ledger</span><span>Processor</span><span></span></div>
+ <div><span>0410</span><span>$482,100</span><span>$482,100</span><span><i class="chip ok">Tied</i></span></div>
+ <div><span>0411</span><span>$519,750</span><span>$519,750</span><span><i class="chip ok">Tied</i></span></div>
+ <div><span>0412</span><span>$466,090</span><span>$466,400</span><span><i class="chip w">$310</i></span></div>
+ </div></div>
+ <div class="sx-line"><span>Oldest open exception</span><b>2 days</b><span>Payouts received at the bank</span><b>3 of 3</b><span>Matching-rule changes this month</span><b>3, each approved and logged</b></div>
+ <div class="sx-flag"><span><b class="flagged">Flag.</b> Payout 0412: the ledger is $310 below the processor’s settlement report.</span><span class="src">Why: one refund is posted twice in the ledger. Source: settlement file, line 88.</span></div>
  </div>
  </div>
  <div class="ex-slide" id="ex-accounting" role="group" aria-roledescription="slide" aria-label="Accounting and tax firm">
- <div class="card lead">
- <div class="card-title"><span>Returns</span><span>Due April 15</span></div>
- <div class="stage"><span>Waiting on documents</span><span class="track"><span class="fill w-25"></span></span><span class="n">64</span></div>
- <div class="stage"><span>In preparation</span><span class="track"><span class="fill w-45"></span></span><span class="n">118</span></div>
- <div class="stage"><span>In review</span><span class="track"><span class="fill w-20"></span></span><span class="n">41</span></div>
- <div class="stage"><span>Awaiting Form 8879</span><span class="track"><span class="fill w-10"></span></span><span class="n">27</span></div>
- <div class="stage"><span>On extension</span><span class="track"><span class="fill w-5"></span></span><span class="n">19</span></div>
- </div>
- <div class="card">
- <span><span class="flagged">Flag.</span> Client 0142: interest on the return is $860 below the Forms 1099-INT received.</span>
- <span class="src">Why: one 1099-INT is not entered. Source: document 31, page 2.</span>
+ <div class="sx" role="img" aria-label="Example screen for an accounting and tax firm: returns by stage before the deadline, and the documents each client still owes. Example figures, not client data.">
+ <div class="sx-bar"><span>Returns</span><span>9 days to April 15</span></div>
+ <div class="sx-tabs"><b>Returns</b><span>Documents</span><span>Signatures</span><span>Month-end</span></div>
+ <div class="sx-kpis five"><div class="w"><b>64</b><span>waiting on documents</span></div><div><b>118</b><span>in preparation</span></div><div><b>41</b><span>in review</span></div><div><b>27</b><span>awaiting Form 8879</span></div><div><b>19</b><span>on extension</span></div></div>
+ <div class="sx-sec"><p class="sx-cap">Waiting on documents</p>
+ <div class="sx-rows g-docs">
+ <div class="sx-h"><span>Client</span><span>Still owed</span><span>Reminder</span></div>
+ <div><span>Client 0142</span><span>Form 1098</span><span><i class="chip w">Due today</i></span></div>
+ <div><span>Client 0207</span><span>Schedule K-1</span><span><i class="chip">Sent Friday</i></span></div>
+ <div><span>Client 0311</span><span>Form 1099-B, W-2</span><span><i class="chip">Sent March 2</i></span></div>
+ </div></div>
+ <div class="sx-flag"><span><b class="flagged">Flag.</b> Client 0142: interest on the return is $860 below the Forms 1099-INT received.</span><span class="src">Why: one 1099-INT is not entered. Source: document 31, page 2.</span></div>
  </div>
  </div>
  <div class="ex-slide" id="ex-wealth" role="group" aria-roledescription="slide" aria-label="Wealth and advisory firm">
- <div class="card lead">
- <div class="card-title"><span>New accounts</span><span>This month</span></div>
- <div class="stage"><span>Paperwork sent</span><span class="track"><span class="fill w-25"></span></span><span class="n">3</span></div>
- <div class="stage"><span>Awaiting signature</span><span class="track"><span class="fill w-15"></span></span><span class="n">2</span></div>
- <div class="stage"><span>At custodian</span><span class="track"><span class="fill w-25"></span></span><span class="n">3</span></div>
- <div class="stage"><span>Funded</span><span class="track"><span class="fill w-35"></span></span><span class="n">4</span></div>
- </div>
- <div class="card">
- <span><span class="flagged">Flag.</span> Household 014’s transfer came back from the custodian not in good order.</span>
- <span class="src">Why: a signature is missing on the transfer form. Source: the custodian’s rejection notice, Friday.</span>
+ <div class="sx" role="img" aria-label="Example screen for a wealth and advisory firm: each new account from paperwork to funded, and the quarter’s review packets. Example figures, not client data.">
+ <div class="sx-bar"><span>New accounts</span><span>This month</span></div>
+ <div class="sx-tabs"><b>Onboarding</b><span>Transfers</span><span>Review packets</span><span>Records</span></div>
+ <div class="sx-sec"><p class="sx-cap">Sent, signed, at custodian, funded</p>
+ <div class="sx-rows g-steps">
+ <div class="sx-h"><span>Account</span><span>Steps</span><span>Stage</span></div>
+ <div><span>011 · Trust</span><span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span><i class="chip ok">Funded</i></span></div>
+ <div><span>012 · Rollover IRA</span><span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></span><span><i class="chip">At custodian</i></span></div>
+ <div><span>014 · Joint</span><span><span class="dots"><i class="on"></i><i class="on"></i><i class="bad"></i><i class=""></i></span></span><span><i class="chip w">Not in good order</i></span></div>
+ <div><span>017 · Roth IRA</span><span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></span><span><i class="chip">Awaiting signature</i></span></div>
+ </div></div>
+ <div class="sx-sec"><p class="sx-cap">Quarterly review packets</p><div class="sx-prog"><b class="mini"><i class="p-75"></i></b><span><b>45 of 60</b> assembled from custodian and planning data</span></div></div>
+ <div class="sx-flag"><span><b class="flagged">Flag.</b> Household 014’s transfer came back from the custodian not in good order.</span><span class="src">Why: a signature is missing on the transfer form. Source: the custodian’s rejection notice, Friday.</span></div>
  </div>
  </div>
  <div class="ex-slide" id="ex-law" role="group" aria-roledescription="slide" aria-label="Law firm">
- <div class="card lead">
- <div class="card-title"><span>Matters</span><span>By stage</span></div>
- <div class="stage"><span>Filing due this week</span><span class="track"><span class="fill w-20"></span></span><span class="n">5</span></div>
- <div class="stage"><span>Awaiting client</span><span class="track"><span class="fill w-30"></span></span><span class="n">8</span></div>
- <div class="stage"><span>In drafting</span><span class="track"><span class="fill w-40"></span></span><span class="n">11</span></div>
- <div class="stage"><span>Ready for attorney review</span><span class="track"><span class="fill w-15"></span></span><span class="n">4</span></div>
- </div>
- <div class="card">
- <span><span class="flagged">Flag.</span> Matter 2231 has a filing due in three days.</span>
- <span class="src">Why: its engagement letter is unsigned and its conflicts check is not cleared. Source: matter record, intake checklist.</span>
+ <div class="sx" role="img" aria-label="Example screen for a law firm: matters by deadline, with intake, the conflicts check and the engagement letter beside each. Example figures, not client data.">
+ <div class="sx-bar"><span>Matters</span><span>Next 14 days</span></div>
+ <div class="sx-tabs"><b>Deadlines</b><span>Intake</span><span>Conflicts</span><span>Engagement letters</span></div>
+ <div class="sx-kpis"><div class="w"><b>5</b><span>deadlines this week</span></div><div><b>8</b><span>awaiting client</span></div><div><b>4</b><span>ready for attorney review</span></div></div>
+ <div class="sx-sec"><p class="sx-cap">Deadlines</p>
+ <div class="sx-rows g-law">
+ <div class="sx-h"><span>Due in</span><span>Matter</span><span>What is due</span><span>Intake</span></div>
+ <div><span>3 days</span><span>2231 · KT</span><span>Answer</span><span><i class="chip w">Letter unsigned</i></span></div>
+ <div><span>4 days</span><span>2198 · MR</span><span>Discovery responses</span><span><i class="chip ok">Cleared</i></span></div>
+ <div><span>6 days</span><span>2240 · KT</span><span>Opposition brief</span><span><i class="chip ok">Cleared</i></span></div>
+ <div><span>9 days</span><span>2215 · DL</span><span>Motion hearing</span><span><i class="chip ok">Cleared</i></span></div>
+ </div></div>
+ <div class="sx-flag"><span><b class="flagged">Flag.</b> Matter 2231 has a filing due in three days.</span><span class="src">Why: its engagement letter is unsigned and its conflicts check is not cleared. Source: matter record, intake checklist.</span></div>
  </div>
  </div>
  <div class="ex-slide" id="ex-ops" role="group" aria-roledescription="slide" aria-label="Distributor">
- <div class="card lead">
- <div class="card-title"><span>Orders</span><span>Today</span></div>
- <div class="stage"><span>Backordered</span><span class="track"><span class="fill w-15"></span></span><span class="n">9</span></div>
- <div class="stage"><span>Picking</span><span class="track"><span class="fill w-25"></span></span><span class="n">17</span></div>
- <div class="stage"><span>Shipped</span><span class="track"><span class="fill w-60"></span></span><span class="n">42</span></div>
- <div class="stage"><span>Past promised date</span><span class="track"><span class="fill w-5"></span></span><span class="n">3</span></div>
- </div>
- <div class="card">
- <span><span class="flagged">Flag.</span> Order 5518 is invoiced twice.</span>
- <span class="src">Why: it was re-sent after an address change. Source: order system, order 5518, and two invoices in the accounting system.</span>
+ <div class="sx" role="img" aria-label="Example screen for a distributor: today’s orders by stage, and each backorder against its promised date and purchase order. Example figures, not client data.">
+ <div class="sx-bar"><span>Orders</span><span>Today</span></div>
+ <div class="sx-tabs"><b>Orders</b><span>Backorders</span><span>Purchase orders</span><span>Invoices</span></div>
+ <div class="sx-kpis four"><div><b>42</b><span>shipped</span></div><div><b>17</b><span>picking</span></div><div><b>9</b><span>backordered</span></div><div class="w"><b>3</b><span>past promised date</span></div></div>
+ <div class="sx-sec"><p class="sx-cap">Backorders</p>
+ <div class="sx-rows g-back">
+ <div class="sx-h"><span>Order</span><span>Promised</span><span>Purchase order</span><span></span></div>
+ <div><span>5490</span><span>March 3</span><span>PO 881, due March 6</span><span><i class="chip w">2 days late</i></span></div>
+ <div><span>5497</span><span>March 4</span><span>PO 881, due March 6</span><span><i class="chip w">1 day late</i></span></div>
+ <div><span>5502</span><span>March 9</span><span>PO 884, due March 7</span><span><i class="chip ok">On time</i></span></div>
+ <div><span>5511</span><span>March 10</span><span>Not on a PO</span><span><i class="chip w">No PO</i></span></div>
+ </div></div>
+ <div class="sx-flag"><span><b class="flagged">Flag.</b> Order 5518 is invoiced twice.</span><span class="src">Why: it was re-sent after an address change. Source: order system, order 5518, and two invoices in the accounting system.</span></div>
  </div>
  </div>
  </div>
