@@ -4,6 +4,8 @@
   'use strict';
   var EMAIL = 'ahmad@alraintelligence.com';
   var ENDPOINT = 'https://alra-api.vercel.app/api/request';
+  // The mail service accepts the form only from the real site, so a copy opened anywhere else says so and sends nothing.
+  var ON_SITE = /(^|\.)alraintelligence\.com$/.test(window.location.hostname);
   var form = document.getElementById('contact-form');
   if (!form) return;
   var off = document.getElementById('form-off');
@@ -49,6 +51,11 @@
       return;
     }
     errEl.hidden = true;
+    if (!ON_SITE) {
+      show('Preview copy. Nothing was sent.',
+        'This is a copy of the site for review, and its form does not send. The form sends only from alraintelligence.com.', false);
+      return;
+    }
     sendBtn.disabled = true;
     sendBtn.textContent = 'Sending';
     var subject = 'Website message: ' + val('company');
@@ -68,20 +75,22 @@
       })
     }).then(function (r) {
       if (timer) window.clearTimeout(timer);
-      if (!r.ok) throw new Error('not sent');
+      if (!r.ok) { var refused = new Error('refused'); refused.refused = true; throw refused; }
     }).then(function () {
       show('Sent.',
         'Your message is in Alra’s inbox, and a confirmation is on its way to ' + val('email') +
         '. Alra replies by email, usually within one business day.', false);
-    }).catch(function () {
+    }).catch(function (err) {
       if (timer) window.clearTimeout(timer);
       var text = brief();
       briefEl.value = text;
       mailBtn.setAttribute('href', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(text));
       show('Not sent yet.',
-        'The form could not reach Alra from your network, so nothing has been sent. Your message is below: ' +
-        'send it from your own email to ' + EMAIL + '.', true);
+        (err && err.refused
+          ? 'Alra’s mail service returned an error, so your message may not have arrived. '
+          : 'The form could not reach Alra’s mail service, so nothing has been sent. ') +
+        'Your message is below: send it from your own email to ' + EMAIL + '.', true);
     });
   });
 

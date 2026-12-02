@@ -13,7 +13,7 @@ ROOT = os.path.join(HERE, '..')
 PAGES = os.path.join(HERE, 'pages')
 OPTIONS = '--options' in sys.argv            # build the saved options preview into design/preview instead of the site
 OUT = os.path.join(ROOT, 'design', 'preview') if OPTIONS else os.path.join(ROOT, 'public')
-V = '30'  # bump when site.css or site.js changes
+V = '31'  # bump when site.css or site.js changes
 ORIGIN = 'https://alraintelligence.com'
 
 # The site's color scheme. To switch: change SCHEME to green, indigo or live, then run this file. See design/README.md.
